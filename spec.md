@@ -2,9 +2,11 @@
 test
 
 # Purpose 
+The Purpoe is to help people know how they should orient buildings and solar pannels to maximize solar energy
 
 
 # Users 
+Anybody looking to buy solar pannels or any other devices that run off of solar energy. It would aslo be helpful for those who already own these devices and they can turn them the right direction.
 
 
 # Screens 
@@ -23,3 +25,4 @@ The user can imput an address, or select a location on the map. They can then se
 
 
 # Out of Scope
+It is not a Global App. 
