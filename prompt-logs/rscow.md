@@ -47,3 +47,10 @@
 
 **Summary of response:** Updated the cost section to calculate low/high annual electricity-bill savings when an electricity price is supplied, and clarified the estimate assumptions and how savings relate to ownership costs.
 **Files changed:** spec.md, prompt-logs/rscow.md
+
+## 2026-12-03 14:50 (local time)
+**Prompt:**
+> we are working in a team of 3 people. how do you recommend we split it up evenly/build it in stages? do not write any code. thanks
+
+**Summary of response:** Recommended a balanced three-person split across location/input flow, solar-resource and energy modeling, and cost/results, with staged integration and shared validation.
+**Files changed:** prompt-logs/rscow.md
