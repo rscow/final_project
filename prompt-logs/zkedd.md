@@ -37,3 +37,10 @@
 
 **Summary of response:** Added two detailed validation cases to the Solar Map specification, covering Orem, Utah and Omaha, Nebraska with inputs, independent panel/system calculations, expected outputs, and pass criteria. Added negative, provider-failure, under-capacity, boundary, and repeatability tests to the validation section.
 **Files changed:** spec.md, prompt-logs/zkedd.md
+
+## 2026-12-03 14:40
+**Prompt:**
+> work through each validation case and report the outputs listed in the outputs section
+
+**Summary of response:** Worked through the Orem and Omaha validation cases and reported panel count, system size, panel orientation, estimated annual production ranges, installation and lifetime cost estimates, annual savings, data source, assumptions, and uncertainty. The live NSRDB/PVWatts endpoint was inaccessible, so unavailable values were clearly identified and non-live screening assumptions were explicitly distinguished.
+**Files changed:** prompt-logs/zkedd.md
