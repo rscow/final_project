@@ -44,3 +44,10 @@
 
 **Summary of response:** Worked through the Orem and Omaha validation cases and reported panel count, system size, panel orientation, estimated annual production ranges, installation and lifetime cost estimates, annual savings, data source, assumptions, and uncertainty. The live NSRDB/PVWatts endpoint was inaccessible, so unavailable values were clearly identified and non-live screening assumptions were explicitly distinguished.
 **Files changed:** prompt-logs/zkedd.md
+
+## 2026-12-03 14:44
+**Prompt:**
+> put this in the validation section under ###What should happen
+
+**Summary of response:** Added the previously reported panel, system, orientation, production, cost, and savings outputs under the “What should happen” subsections for both validation cases. Updated the Omaha azimuth description to state that 180 degrees clockwise from north is south-facing.
+**Files changed:** spec.md, prompt-logs/zkedd.md

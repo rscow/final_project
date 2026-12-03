@@ -158,11 +158,21 @@ All primary inputs are labeled with units. Unknown building values use documente
 - The app returns a completed estimate for Orem, Utah.
 - The panel count is 35 panels.
 - The system size is 14.0 kW DC.
-- Annual AC production is shown as a range in kWh/year, not as an exact value.
+- The usable roof area is 700 square feet.
+- The entered roof tilt is 40 degrees.
+- The entered azimuth is 90 degrees clockwise from north.
+- The recommended panel tilt is approximately 40 degrees.
+- The recommended panel azimuth is approximately 180 degrees clockwise from north.
+- Annual AC production is shown as an estimated range of 15,750-19,250 kWh/year, not as an exact value.
+- Installation cost is estimated at $35,000 US.
+- Lifetime ownership cost is estimated at $49,000 US over 25 years.
+- Annual electricity savings are estimated at $2,362.50-$2,887.50 US/year at $0.15 US/kWh.
+- The cost estimate uses $2.50 US/watt DC installation cost, $15 US/kW DC/year maintenance cost, and 25 percent of initial installation cost for inverter replacement.
 - Recommended panel tilt and azimuth are shown in degrees, or the app clearly explains if the amount of input or irradiance data is insufficient.
 - The entered 40-degree roof tilt and 90-degree azimuth remain visible as user inputs.
 - Costs are labeled in U.S. dollars, and annual savings are labeled in U.S. dollars/year.
 - The result identifies NSRDB, the data period used, major assumptions, and that the result is a planning estimate.
+- The values are screening estimates based on currently unavailable live NSRDB/PVWatts data, not verified live-model results.
 
 ### How to know it worked
 
@@ -205,11 +215,21 @@ All primary inputs are labeled with units. Unknown building values use documente
 - The app returns a completed estimate for Omaha, Nebraska.
 - The panel count is 150 panels.
 - The system size is 60.0 kW DC.
-- Annual AC production is shown as a range in kWh/year.
+- The usable roof area is 3,000 square feet.
+- The entered roof tilt is 2.5 degrees.
+- The entered azimuth is 180 degrees clockwise from north, which is south-facing.
+- The recommended panel tilt is approximately 35-40 degrees.
+- The recommended panel azimuth is approximately 180 degrees clockwise from north.
+- Annual AC production is shown as an estimated range of 73,800-90,200 kWh/year.
+- Installation cost is estimated at $150,000 US.
+- Lifetime ownership cost is estimated at $210,000 US over 25 years.
+- Annual electricity savings are estimated at $11,070-$13,530 US/year at $0.15 US/kWh.
+- The cost estimate uses $2.50 US/watt DC installation cost, $15 US/kW DC/year maintenance cost, and 25 percent of initial installation cost for inverter replacement.
 - The entered 2.5-degree roof tilt and 180-degree azimuth remain visible.
 - Recommended panel tilt is shown only after the app evaluates candidate tilt angles, or the app clearly states that no reliable recommendation is available.
 - Costs are labeled in U.S. dollars and are identifiable as installation or lifetime ownership estimates.
 - The result identifies NSRDB, the data period, assumptions, and uncertainty.
+- The values are screening estimates based on currently unavailable live NSRDB/PVWatts data, not verified live-model results.
 
 ### How to know it worked
 
