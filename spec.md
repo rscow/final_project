@@ -126,6 +126,134 @@ All primary inputs are labeled with units. Unknown building values use documente
 
 # Validation
 
+## VC-1: Average Utah residential roof
+
+### Inputs
+
+- Location: Orem, Utah
+- Building type: Residential
+- Usable roof area: 700 square feet
+- Roof tilt: 40 degrees
+- Roof azimuth: 90 degrees clockwise from north
+- Shading: Light
+- Panel rating: 400 watts DC
+- Electricity price: $0.15/kWh
+
+### What to test
+
+1. Enter the address and verify that it resolves to a U.S. location in Orem, Utah.
+2. Enter all inputs and run the estimate.
+3. Independently calculate the panel count from the default panel area:
+   - Default panel area: 65.4 inches x 39.4 inches = 17.894 square feet/panel
+   - Area after the 10-percent reserve: 700 square feet x 0.90 = 630 square feet
+   - Maximum area-based panel count: floor(630 / 17.894) = 35 panels
+4. Independently calculate system size: 35 panels x 400 watts DC / 1,000 = 14.0 kW DC.
+5. Verify that the annual production low/high range is based on the selected Orem location, roof tilt, 90-degree azimuth, light shading, NSRDB data, and the 14-percent system-loss assumption.
+6. Verify that the results show entered roof tilt separately from any recommended panel tilt.
+7. Recalculate annual electricity-cost savings from the production estimate and $0.15/kWh only when the savings output is claimed.
+8. Recalculate installation cost and lifetime ownership cost from the assumptions shown in the result, and confirm that incentives, financing, taxes, and exact bill savings are excluded.
+
+### What should happen
+
+- The app returns a completed estimate for Orem, Utah.
+- The panel count is 35 panels.
+- The system size is 14.0 kW DC.
+- Annual AC production is shown as a range in kWh/year, not as an exact value.
+- Recommended panel tilt and azimuth are shown in degrees, or the app clearly explains if the amount of input or irradiance data is insufficient.
+- The entered 40-degree roof tilt and 90-degree azimuth remain visible as user inputs.
+- Costs are labeled in U.S. dollars, and annual savings are labeled in U.S. dollars/year.
+- The result identifies NSRDB, the data period used, major assumptions, and that the result is a planning estimate.
+
+### How to know it worked
+
+- Panel count and system size match the independent calculations above.
+- The annual production range is positive and, when compared with an independently modeled result using the same location, data period, tilt, azimuth, shading interpretation, and 14-percent loss assumption, remains within 20 percent.
+- All quantities include units.
+- The 25-year lifetime-cost calculation is reproducible from the assumptions shown.
+- The app does not describe the estimate as an engineering design or exact installer quote.
+
+## VC-2: Average Nebraska warehouse
+
+### Inputs
+
+- Location: Omaha, Nebraska
+- Building type: Warehouse
+- Usable roof area: 3,000 square feet
+- Roof tilt: 2.5 degrees
+- Roof azimuth: 180 degrees clockwise from north
+- Shading: Light
+- Panel rating: 400 watts DC
+- Electricity price: $0.15/kWh
+
+### What to test
+
+1. Enter the address and verify that it resolves to a U.S. location in Omaha, Nebraska.
+2. Enter all inputs and run the estimate.
+3. Independently calculate the panel count:
+   - Default panel area: 65.4 inches x 39.4 inches = 17.894 square feet/panel
+   - Area after the 10-percent reserve: 3,000 square feet x 0.90 = 2,700 square feet
+   - Maximum area-based panel count: floor(2,700 / 17.894) = 150 panels
+4. Independently calculate system size: 150 panels x 400 watts DC / 1,000 = 60.0 kW DC.
+5. Verify that the annual production low/high range uses the Omaha NSRDB data, 2.5-degree roof tilt, 180-degree azimuth, light shading, and 14-percent system-loss assumption.
+6. Verify that the warehouse type does not alter the energy calculation unless a documented calculation model is added.
+7. Verify that the result distinguishes the nearly flat 2.5-degree roof tilt from mounting equipment that would achieve a recommended tilt.
+8. Recalculate annual electricity-cost savings from the annual production estimate and $0.15/kWh if the savings output is included.
+9. Recalculate installation cost and lifetime ownership cost from the assumptions displayed by the app.
+
+### What should happen
+
+- The app returns a completed estimate for Omaha, Nebraska.
+- The panel count is 150 panels.
+- The system size is 60.0 kW DC.
+- Annual AC production is shown as a range in kWh/year.
+- The entered 2.5-degree roof tilt and 180-degree azimuth remain visible.
+- Recommended panel tilt is shown only after the app evaluates candidate tilt angles, or the app clearly states that no reliable recommendation is available.
+- Costs are labeled in U.S. dollars and are identifiable as installation or lifetime ownership estimates.
+- The result identifies NSRDB, the data period, assumptions, and uncertainty.
+
+### How to know it worked
+
+- Panel count and system size match the independent calculations above.
+- The annual production range is positive and remains within 20 percent of an independently modeled result using matching location and assumptions.
+- The 150-panel layout is identified as area-based rather than guaranteed.
+- All quantities include units.
+- Warehouse type affects only documented display or cost categorization and does not silently change the energy model.
+- The app does not present exact installation or lifetime costs.
+
+## Negative and Breakage Tests
+
+### Missing and invalid required inputs
+
+**What to test:** Run each of these variations independently: blank address, address outside the United States, negative roof area, roof area of 10 square feet, roof tilt below 0 degrees, roof tilt above 90 degrees, negative or 0-watt panel rating, negative azimuth, azimuth above 360 degrees, negative electricity price, and nonnumeric input.
+
+**What should happen:** The app does not calculate or display a successful estimate. It shows a clear field-specific or location-specific validation message and preserves the other entered values.
+
+**How to know it worked:** No panel count, system size, annual energy, or cost estimate is returned for an invalid submission. The test can be passed only if focus or error text identifies the failed field and the app remains usable.
+
+### Unfillable or under-capacity roof
+
+**What to test:** Enter 10 square feet of usable roof area with a 400-watt DC panel.
+
+**What should happen:** The app reports that no standard panel fits and does not fabricate a panel count or system size.
+
+**How to know it worked:** The result is a clear capacity warning, with panel count 0 panels or an equally explicit no-installation result, and no annual-cost estimate presented as applicable.
+
+### Provider and data failures
+
+**What to test:** Disconnect or mock a failure for address lookup, map-provider loading, and NSRDB retrieval.
+
+**What should happen:** The app shows a plain-language provider or data-unavailable state, preserves entered inputs, and does not substitute false irradiance or cost data.
+
+**How to know it worked:** Each failure state is visible, no estimate is presented as complete, and the user can retry or correct the input.
+
+### Boundary and repeatability tests
+
+**What to test:** Submit each valid case twice without changing inputs. Then vary only usable roof area to determine that panel count does not increase unexpectedly after available area is exhausted.
+
+**What should happen:** The result is repeatable under the same data source and assumptions. Panel count changes only with the 10-percent reserve and default panel area rules.
+
+**How to know it worked:** Repeated results match under the same provider data, and panel-count or system-size differences follow the independent area calculation.
+
 # Out of Scope
 
 - Locations outside the United States
