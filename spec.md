@@ -2,39 +2,37 @@
 
 # Purpose
 
-Provide a web-based estimate of the solar energy a building could produce, an approximate panel layout and configuration, and the approximate installation and lifetime cost of a solar system.
+Provide a web-based screening estimate of rooftop solar electricity generation, system size, panel count, recommended panel tilt and azimuth, and approximate cost for a selected U.S. location.
 
-The app is a planning and screening tool. It does not provide exact production forecasts, engineering designs, permits, or installation recommendations.
+The app is a planning and screening tool. It does not provide exact production forecasts, engineering designs, permits, installer quotes, or installation recommendations.
 
 # Supported Scope
 
 - The app supports locations in the United States.
 - Results are estimates based on typical building, weather, panel, and cost assumptions.
-- Existing-roof orientation is reported as a condition; the app does not claim that the roof itself can or should be physically reoriented.
+- Existing-roof orientation is reported as a condition. The app does not claim that the roof itself can or should be physically reoriented.
 
 # Users
 
-- Homeowners considering or already operating solar equipment
+- Homeowners considering or already operating rooftop solar equipment
 - Building owners and property buyers
 - Solar installation researchers and enthusiasts
-
-Users may enter a location or inspect an estimated system for planning purposes.
 
 # Screens
 
 The main screen has a map that occupies most of the page.
 
-- A left-side panel contains the inputs and the estimate button.
-- An address search field and a map-point selection option provide location selection.
+- A left-side panel contains address or map-point selection, roof inputs, optional cost inputs, and the estimate button.
 - The map shows the selected location.
-- The results area presents a breakdown and an overall uncertainty notice.
+- The results area presents a breakdown, major assumptions, and an overall uncertainty notice.
 - Loading, address-not-found, no-irradiance-data, invalid-input, and map-provider-error states are shown with plain-language messages.
 - The layout is responsive for desktop and mobile browsers.
+- Roof properties are entered by the user; the app does not automatically detect roof geometry from the map.
 
 # Platform and Structure
 
 - Web application
-- Uses map and address-search provider services
+- Uses a map and address-search provider that supports U.S. locations
 - Uses National Solar Radiation Database solar irradiance data
 - Stores no personal address history unless the user explicitly enables a future saved-search feature
 
@@ -42,55 +40,60 @@ The main screen has a map that occupies most of the page.
 
 ## Location
 
-- Street address, or
+- U.S. street address, or
 - A latitude and longitude selected on the map
 
 ## Building
 
 - Building type: residential, commercial, warehouse, or other
 - Usable roof area in square feet
-- Roof slope in degrees
-- Roof azimuth in degrees, if known
+- Roof tilt in degrees
+- Roof azimuth in degrees clockwise from north
 - Approximate shading level: none, light, medium, or heavy
+
+The user excludes unusable areas and setbacks from usable roof area.
 
 ## System
 
-- Panel type or efficiency tier: standard, high-efficiency, or unknown
-- Optional electricity price in US dollars per kWh
-- Optional installation-cost estimate in US dollars
+- Panel model or panel option
+- Optional panel rated power in watts DC
+- Optional panel area in square feet
+- Optional electricity price in U.S. dollars per kWh
+- Optional installation-cost estimate in U.S. dollars
 
 All primary inputs are labeled with units. Unknown building values use documented typical assumptions.
 
 # Panel and System Assumptions
 
-- The estimate assumes a typical 400-watt DC panel.
-- The estimate assumes a typical panel size of 65.4 inches by 39.4 inches.
-- These assumptions apply unless an advanced panel option is added in a future release.
-- Panel count is limited by usable roof area, typical panel area, and a 10-percent roof-area reserve.
-- System size is panel count multiplied by 400 watts DC, converted to kilowatts DC.
+- The default estimate assumes a typical 400-watt DC panel.
+- The default estimate assumes a typical panel size of 65.4 inches by 39.4 inches.
+- Panel count is the whole number of panels that fit within usable roof area, with a 10-percent roof-area reserve.
+- The estimate is area-based and does not guarantee a roof layout.
+- System size is panel count multiplied by panel rated power in watts DC, converted to kW DC.
 
 # Calculations
 
 ## Annual Energy
 
-- Retrieve typical annual or monthly solar irradiance for the selected location from the National Solar Radiation Database.
+- Retrieve typical annual or monthly irradiance and weather data for the location from the National Solar Radiation Database.
 - Convert irradiance and system configuration into estimated annual AC electricity in kWh/year.
-- Use typical assumptions for inverter efficiency, system losses, and shading.
-- Present a reasonable low/high estimate range instead of a false-precision annual value.
+- Use standard system-loss assumptions and the selected shading level.
+- Present a reasonable low/high estimate range instead of false-precision values.
 
 ## Panel Configuration
 
-- Recommend a panel tilt in degrees.
-- When roof azimuth is known, recommend panel azimuth in degrees.
+- Recommend a panel tilt in degrees by comparing modeled annual generation at candidate tilt angles.
+- Recommend panel azimuth in degrees clockwise from north when roof orientation is known.
 - If roof azimuth is unknown, assume a south-facing roof for a rough estimate.
-- A roof that cannot accept the recommended configuration should be reported as unsuitable for that configuration; the app should not calculate or imply that the roof itself is moved or rebuilt.
+- Show the entered roof tilt separately. Achieving a different panel tilt may require mounting hardware.
+- A roof that cannot accept the recommended configuration should be reported as unsuitable for that configuration.
 
 ## Cost
 
-- Estimate installation cost using a user-provided installation-cost value or a US-regional typical cost per watt DC.
-- Estimate lifetime cost by adding estimated installation cost, maintenance cost, and expected inverter replacement cost over the selected analysis period.
-- Subtract no tax credit or incentive unless the user provides or selects a supported incentive assumption.
-- Label all currency values in US dollars.
+- Estimate installation cost using a user-provided value or a U.S.-regional typical cost-per-watt DC assumption.
+- Estimate lifetime ownership cost as installation cost plus maintenance and inverter replacement assumptions over a configured service life.
+- Exclude financing, incentives, taxes, and electricity-bill savings unless a future feature explicitly adds them.
+- Label all currency values in U.S. dollars.
 
 ## Typical Assumptions
 
@@ -98,7 +101,7 @@ All primary inputs are labeled with units. Unknown building values use documente
 - Analysis period: 25 years
 - Panel degradation: 0.5 percent per year
 - No exact shade model unless measured shade data is available
-- US-dollar costs are planning estimates and may not reflect local labor or permit rates
+- U.S.-dollar costs are planning estimates and may not reflect local labor or permit rates
 
 # Outputs
 
@@ -106,34 +109,32 @@ All primary inputs are labeled with units. Unknown building values use documente
 - Estimated panel count
 - Estimated system size in kW DC
 - Recommended panel tilt in degrees
-- Recommended panel azimuth in degrees, when enough location or roof data is available
+- Recommended panel azimuth in degrees, when enough data is available
 - Estimated annual AC electricity production in kWh/year
 - Low/high estimated annual production range in kWh/year
-- Estimated installation cost in US dollars
-- Estimated lifetime cost in US dollars
-- Estimated annual electricity-cost savings in US dollars/year
-- A brief explanation of major assumptions
-- A confidence or suitability notice for the estimate
+- Estimated installation cost in U.S. dollars
+- Estimated lifetime ownership cost in U.S. dollars
+- Estimated annual electricity-cost savings in U.S. dollars/year, if an electricity price is available
+- The NSRDB data source and period used
+- Major assumptions and an explanation that results are estimates rather than quotes
 
 # Data and Availability
 
 - National Solar Radiation Database is the expected source for solar irradiance.
-- The app should define and document the exact NSRDB dataset, data resolution, update period, and API usage.
-- The app may use an address lookup provider for address-to-coordinate conversion.
+- The app should document the exact NSRDB dataset, data resolution, update period, and API usage.
 - Address lookup, map display, and irradiance data failures should return nonblocking messages and preserve entered values.
 
 # Validation
 
 # Out of Scope
 
-- Countries outside the United States
-- Exact engineering or structural design
-- Electrical-code compliance
-- Permit approval
+- Locations outside the United States
+- Automatic roof detection or roof-layout guarantees
+- Engineering, permitting, or electrical-system design
 - Exact installation labor quotations
 - Roof modification design
 - Financial guarantees
-- Global solar-incentive calculations
+- Financing, incentives, tax treatment, and exact electricity-bill savings
 
 # Nonfunctional Requirements
 
