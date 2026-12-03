@@ -295,3 +295,29 @@ All primary inputs are labeled with units. Unknown building values use documente
 - No unverified irradiance, cost, or orientation value should be presented as exact.
 
 # Team Workflow
+
+## Team Ownership
+
+- **Location and inputs:** Own map/address selection, coordinate resolution, roof and building inputs, and input validation.
+- **Solar data and estimates:** Own the NSRDB integration, panel sizing, annual energy estimates, and panel tilt/azimuth recommendations.
+- **Costs and results:** Own installation and lifetime cost estimates, optional bill-savings estimates, and presentation of results, assumptions, and uncertainty.
+- Each owner documents their module's inputs, outputs, assumptions, error states, and tests. Team members cross-review changes, and integration duties rotate.
+
+## Shared Data Flow and Contracts
+
+The application flow is: location and inputs → solar estimate → cost estimate → results. Agree on shared request, result, and error contracts before implementing modules in parallel.
+
+- Resolve an address or map selection to validated coordinates before sending it to the solar estimator. Pass roof, building, panel, and optional cost inputs with explicit units.
+- The solar estimate returns panel count, system size, annual AC production range, recommended tilt and azimuth when supported, the NSRDB source and data period, assumptions, and warnings.
+- The cost estimate consumes the solar result and optional electricity price and installation cost. It returns installation cost, lifetime ownership cost, and—when a price is provided—an annual bill-savings range. Keep savings separate from costs.
+- Represent invalid input, address lookup, map-provider, and irradiance-data failures explicitly. Preserve user inputs and do not return a success-shaped estimate when required data is unavailable.
+- Use the units and defaults in this specification at module boundaries. Do not duplicate or silently alter assumptions across modules; return the assumptions used with each estimate.
+
+## Stages
+
+1. **Agree on contracts:** Confirm module inputs and outputs, units, defaults, assumptions, and failure behavior as a team.
+2. **Build a thin end-to-end flow:** Connect location selection through result display using deterministic mock data before adding live providers or full calculations.
+3. **Implement in parallel:** Develop the three owned areas against the shared contracts; keep provider integrations behind module boundaries.
+4. **Integrate incrementally:** Merge small changes frequently and use cross-module reviews to catch contract mismatches early.
+5. **Validate together:** Run module and contract tests, then the applicable validation cases in this specification. Use deterministic fixtures for repeatable calculation tests and test live-provider behavior separately.
+6. **Polish the complete flow:** Verify error states, preservation of entered values, accessibility, responsive behavior, source attribution, and clear presentation of assumptions and uncertainty.

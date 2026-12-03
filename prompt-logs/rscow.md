@@ -61,3 +61,12 @@
 
 **Summary of response:** Added team build stages, module boundaries and shared contracts, plus rules for units, assumptions, errors, and integration to AGENTS.md. No application code was written.
 **Files changed:** AGENTS.md, prompt-logs/rscow.md
+
+## 2026-12-03 14:59 (local time)
+**Prompt:**
+> great.
+>
+> now add the team workflow to that section in spec.md
+
+**Summary of response:** Added team ownership, shared module boundaries and data flow, and staged integration and validation guidance to the Team Workflow section of spec.md.
+**Files changed:** spec.md, prompt-logs/rscow.md
