@@ -298,9 +298,9 @@ All primary inputs are labeled with units. Unknown building values use documente
 
 ## Team Ownership
 
-- **Location and inputs:** Own map/address selection, coordinate resolution, roof and building inputs, and input validation.
-- **Solar data and estimates:** Own the NSRDB integration, panel sizing, annual energy estimates, and panel tilt/azimuth recommendations.
-- **Costs and results:** Own installation and lifetime cost estimates, optional bill-savings estimates, and presentation of results, assumptions, and uncertainty.
+- **Location and inputs:** Own map/address selection, coordinate resolution, roof and building inputs, and input validation. Zach will work on this section.
+- **Solar data and estimates:** Own the NSRDB integration, panel sizing, annual energy estimates, and panel tilt/azimuth recommendations. Russell will work on this section.
+- **Costs and results:** Own installation and lifetime cost estimates, optional bill-savings estimates, and presentation of results, assumptions, and uncertainty. Dallin will work on this section. 
 - Each owner documents their module's inputs, outputs, assumptions, error states, and tests. Team members cross-review changes, and integration duties rotate.
 
 ## Shared Data Flow and Contracts
