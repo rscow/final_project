@@ -20,3 +20,10 @@
 
 **Summary of response:** Reworked the Solar Map specification into an estimates-focused US scope with typical panel assumptions, defined inputs and outputs, calculation assumptions, cost estimates, interface states, data requirements, nonfunctional requirements, and an intentionally empty validation section. No application code was changed.
 **Files changed:** spec.md, prompt-logs/zkedd.md
+
+## 2026-12-03 14:27
+**Prompt:**
+> how should a validation case be evaluated based on this spec
+
+**Summary of response:** Reviewed the specification and explained that a validation case should be evaluated against explicit inputs, independently calculated expected estimates, output units and ranges, assumption transparency, U.S.-scope and error-state behavior, and clearly documented pass or fail reasons. No code or specification content was changed.
+**Files changed:** prompt-logs/zkedd.md
