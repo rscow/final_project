@@ -92,7 +92,9 @@ All primary inputs are labeled with units. Unknown building values use documente
 
 - Estimate installation cost using a user-provided value or a U.S.-regional typical cost-per-watt DC assumption.
 - Estimate lifetime ownership cost as installation cost plus maintenance and inverter replacement assumptions over a configured service life.
-- Exclude financing, incentives, taxes, and electricity-bill savings unless a future feature explicitly adds them.
+- When an electricity price is provided, estimate annual electricity-bill savings by multiplying the low/high annual AC production estimates by that price. Assume each generated kWh offsets one purchased kWh, and show the result as a low/high estimate in U.S. dollars per year. Omit this output if no electricity price is provided.
+- Treat savings as a gross estimate, not a guaranteed bill reduction; exclude fixed charges, time-of-use pricing, export compensation, financing, incentives, and taxes.
+- Show estimated savings separately from installation and lifetime ownership costs; do not subtract savings from the lifetime ownership cost.
 - Label all currency values in U.S. dollars.
 
 ## Typical Assumptions

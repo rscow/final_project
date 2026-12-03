@@ -40,3 +40,10 @@
 
 **Summary of response:** Fast-forwarded `main` to the latest GitHub changes and summarized the expanded Solar Map requirements, assumptions, and validation cases. The repository has no application code to run those cases against.
 **Files changed:** spec.md, prompt-logs/dvlucas.md, prompt-logs/zkedd.md, prompt-logs/rscow.md
+
+## 2026-12-03 14:48 (local time)
+**Prompt:**
+> fix the cost section to include electricity bill savings
+
+**Summary of response:** Updated the cost section to calculate low/high annual electricity-bill savings when an electricity price is supplied, and clarified the estimate assumptions and how savings relate to ownership costs.
+**Files changed:** spec.md, prompt-logs/rscow.md
