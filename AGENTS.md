@@ -3,6 +3,35 @@
 - Units are US customary; label every number shown to the user.
 - Rerun the validation cases in spec.md after every change.
 
+## Team Build Stages and Module Integration
+
+Use `spec.md` as the source of truth for product scope, inputs, outputs, defaults, assumptions, and validation. Before adding or changing a module, check its contract against the spec. Do not invent a framework, provider, or calculation assumption without team agreement and a corresponding spec update.
+
+### Build in stages
+
+1. **Agree on contracts:** Define the shared request, result, and error shapes below before parallel implementation. Confirm units, optional fields, defaults, and provider-failure behavior as a team.
+2. **Create a thin end-to-end path:** Connect location selection, input capture, an estimate request, and result display using deterministic mock data. This verifies the module boundaries before live providers or calculations are added.
+3. **Implement modules in parallel:** Assign one owner to location and inputs, one to solar data and energy estimates, and one to cost estimates and result presentation. Each owner documents the module's inputs, outputs, assumptions, errors, and tests.
+4. **Integrate incrementally:** Merge small changes frequently. Keep provider adapters and calculations behind the shared contracts; avoid reaching into another module's internal state or duplicating its calculations.
+5. **Validate together:** Run module tests, contract tests with deterministic fixtures, and the applicable validation cases in `spec.md`. Test live provider behavior separately from deterministic calculation tests. Have teammates cross-review modules and rotate integration duties.
+6. **Polish the complete flow:** Verify loading and error states, preserved inputs on failure, responsive behavior, accessibility, source attribution, and user-facing assumptions.
+
+### Shared module contracts
+
+- **Location and input flow:** Accept a U.S. address or map point; resolve it to validated coordinates before sending it to the solar estimator. Collect building type, usable roof area, roof tilt, roof azimuth, shading, panel details, and optional cost inputs. Do not imply that roof geometry is automatically detected.
+- **Estimate request:** Pass normalized coordinates, building and roof inputs, panel specifications, and optional electricity price and installation-cost inputs. Do not pass an address to calculation modules when coordinates are sufficient, and do not persist address history.
+- **Solar estimator:** Consume the estimate request and NSRDB data through a provider boundary. Return panel count, system size, annual AC production range, recommended panel tilt and azimuth when supported, data source and period, assumptions, and warnings.
+- **Cost estimator:** Consume the solar estimate and optional cost inputs. Return installation cost, lifetime ownership cost, and—only when an electricity price is supplied—a low/high annual bill-savings estimate. Keep savings separate from costs and do not subtract savings from lifetime ownership cost.
+- **Result presentation:** Display the returned estimates, units, assumptions, data provenance, uncertainty, and warnings. It must not silently recalculate values or turn missing data into a successful-looking estimate.
+- **Errors:** Represent invalid inputs, address lookup failures, map-provider failures, and unavailable irradiance data explicitly. Preserve user-entered values so the user can correct inputs or retry.
+
+### Units and assumptions across modules
+
+- Use the units and definitions in `spec.md` consistently at every module boundary: roof and panel area in square feet, panel rating in watts DC, system size in kW DC, energy in kWh/year, tilt and azimuth in degrees, and prices and costs in labeled U.S. dollars (including U.S. dollars per kWh where applicable).
+- Keep unit conversions at a clearly defined boundary; do not silently mix units or apply different meanings to the same field.
+- Treat `spec.md` as the single source for defaults and model assumptions. Do not duplicate or independently tune defaults in multiple modules. Return the assumptions used with each estimate so the interface can disclose them.
+- Label every user-visible quantity with its unit. Keep estimates, ranges, and assumptions visibly distinct from exact measurements or quotes.
+
 ## Prompt Logging (REQUIRED)
 
 This is a graded student project. Every student keeps an individual prompt log

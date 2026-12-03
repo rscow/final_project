@@ -54,3 +54,10 @@
 
 **Summary of response:** Recommended a balanced three-person split across location/input flow, solar-resource and energy modeling, and cost/results, with staged integration and shared validation.
 **Files changed:** prompt-logs/rscow.md
+
+## 2026-12-03 14:57 (local time)
+**Prompt:**
+> can you integrate these stages into AGENTS.md in a way that makes connecting the separate modules easier? I want changes to the code made by you to automatically consider things like units, assumptions, and how the future connections will work. do not write any code. thanks
+
+**Summary of response:** Added team build stages, module boundaries and shared contracts, plus rules for units, assumptions, errors, and integration to AGENTS.md. No application code was written.
+**Files changed:** AGENTS.md, prompt-logs/rscow.md
