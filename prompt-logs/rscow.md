@@ -11,3 +11,18 @@
 
 **Summary of response:** Merged the latest GitHub changes after detecting divergent local and remote histories, preserving both histories and the combined specification changes.
 **Files changed:** spec.md, prompt-logs/rscow.md
+
+## 2026-12-03 13:56 (local time)
+**Prompt:**
+> Read spec.md and review it. Do not write any code. Explain to me what you think the app does
+
+**Summary of response:** Reviewed the specification and explained the app’s intended solar-planning workflow, expected inputs and outputs, and the main scope and calculation details that remain unclear.
+**Files changed:** prompt-logs/rscow.md
+
+## 2026-12-03 13:59 (local time)
+**Prompt:**
+> With that in mind, what do you suggest and/or recommend to improve it? How can we validate it? What do you need for solar and cost data?
+> Do not write any code
+
+**Summary of response:** Recommended ways to tighten the product scope, inputs, outputs, assumptions, and validation plan, and identified solar-resource, system, and cost data needed for estimates.
+**Files changed:** prompt-logs/rscow.md
