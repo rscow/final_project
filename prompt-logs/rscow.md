@@ -11,3 +11,10 @@
 
 **Summary of response:** Merged the latest GitHub changes after detecting divergent local and remote histories, preserving both histories and the combined specification changes.
 **Files changed:** spec.md, prompt-logs/rscow.md
+
+## 2026-12-03 13:56 (local time)
+**Prompt:**
+> Read spec.md and review it. Do not write any code. Explain to me what you think the app does
+
+**Summary of response:** Reviewed the specification and explained the app’s intended solar-planning workflow, expected inputs and outputs, and the main scope and calculation details that remain unclear.
+**Files changed:** prompt-logs/rscow.md
