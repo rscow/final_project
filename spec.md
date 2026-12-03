@@ -22,15 +22,23 @@ The user can imput an address, or select a location on the map. They can then se
 # Calculations 
 - The app will calculate how much energy can be gained from solar panels for a building given the inputs listed above 
 - The app will calculate degrees of tilt for panels, how they should be oriented on the roof(s) of a building, and how the roof itself should be oriented. 
-- It will also calculate an estimate for the total cost of installing/using solar panels given how many will be used.
+- It will also calculate an estimate for the total cost of installing/using solar panels given how many will be used. 
+- Use solar irradiance and weather data from the National Solar Radiation Database
 
 
 # Outputs 
 - Annual energy creation 
-- Total cost 
+- Total cost (installation and lifetime cost)
+- Panel Count
+- Annual electricity in kWh/year
+- system size in kW DC 
+- recommended panel tilt
 
 # Validation
 
 
 # Out of Scope
 It is not a Global App. 
+
+
+# Team Workflow
