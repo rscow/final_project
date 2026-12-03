@@ -26,3 +26,10 @@
 
 **Summary of response:** Recommended ways to tighten the product scope, inputs, outputs, assumptions, and validation plan, and identified solar-resource, system, and cost data needed for estimates.
 **Files changed:** prompt-logs/rscow.md
+
+## 2026-12-03 14:11 (local time)
+**Prompt:**
+> pull the changes to github and combine the different versions
+
+**Summary of response:** Merged the divergent GitHub and local branches, combining the revised purpose with the local solar-data and output details in the specification.
+**Files changed:** spec.md, prompt-logs/rscow.md
