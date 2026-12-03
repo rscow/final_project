@@ -32,3 +32,10 @@
 
 **Summary of response:** Updated the specification with a U.S.-focused MVP scope, manual roof inputs, NSRDB-based estimates, explicit cost assumptions, consolidated outputs, and validation criteria.
 **Files changed:** spec.md, prompt-logs/dvlucas.md
+
+## 2026-12-03 14:21 (local time)
+**Prompt:**
+> Ok My teammate already did this. Please put everything back
+
+**Summary of response:** Reverted the specification to its pre-edit version while preserving existing teammate content. Kept the required append-only prompt log.
+**Files changed:** spec.md, prompt-logs/dvlucas.md

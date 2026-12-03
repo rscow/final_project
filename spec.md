@@ -2,61 +2,43 @@
 
 
 # Purpose 
-Provide a screening-level estimate of rooftop solar electricity generation, system size, panel count, recommended panel tilt, and cost for a selected U.S. location. Results are estimates for planning, not an engineering design or installer quote.
+The Purpose is to help people know  rough estimte of how much energy you can get in a certain area. How much the solar pannels will cost. And what angle they should be oriented to get the most energy out of them.
 
 
 # Users 
-People in the United States who are considering rooftop solar or want to understand the potential of an existing roof.
+Anybody looking to buy solar pannels or any other devices that run off of solar energy. It would aslo be helpful for those who already own these devices and they can turn them the right direction.
 
 
 # Screens 
-The map takes up most of the page. A form lets the user search for a U.S. address or select a map location, then enter usable roof area, roof tilt, roof azimuth, and a panel model or its specifications. The user selects a button to calculate and view the estimates. Roof properties are entered by the user; the app does not detect roof geometry from the map.
-
+The user will see a screen where the map takes up the majority of the page. On the left will be a bar where the user can put in their address, building type, roof area, roof slope, and type of panels. At the bottom of the list will be a button that will run the calculations and produce the outputs.
 
 # Platform and Structure 
-- Web app
-- Use a map and address-lookup provider that supports U.S. locations; select the provider during implementation.
+- Web app for ease of use and convenience
 
 
 # Inputs 
-- U.S. street address or a location selected on the map
-- Usable roof area in square feet; the user excludes unusable areas and setbacks
-- Roof tilt in degrees and roof azimuth in degrees clockwise from north
-- Solar panel model, or panel rated power in watts DC and panel area in square feet
-- Optional building type for display or cost categorization; it does not change the energy calculation unless a documented model is added
-
+The user can imput an address, or select a location on the map. They can then select the type of building (residential, commercial, warehouse, ect.), the surface area of the roof, roof slope, type of panels, 
 
 # Calculations 
-- Retrieve solar irradiance and weather data for the location from the National Solar Radiation Database (NSRDB), and show the data source and period used.
-- Estimate panel count as the whole number of panels that fit within the user-entered usable roof area, using the selected panel area. This is an area-based estimate, not a roof-layout guarantee.
-- Calculate system size in kW DC from panel count and rated panel power.
-- Estimate annual electricity generation in kWh/year using the NSRDB data, system size, roof tilt and azimuth, and a documented system-loss assumption. The estimate assumes no shading.
-- Recommend a panel tilt by comparing modeled annual generation at candidate tilt angles for the selected location. Show the entered roof tilt separately; achieving a different panel tilt may require mounting hardware.
-- Estimate installation cost using a documented, configurable cost-per-kW DC assumption. Estimate lifetime ownership cost as installation cost plus configured maintenance and replacement assumptions over a configured service life. Show these assumptions with the result; exclude financing, incentives, taxes, and electricity-bill savings.
+- The app will calculate how much energy can be gained from solar panels for a building given the inputs listed above 
+- The app will calculate degrees of tilt for panels, how they should be oriented on the roof(s) of a building, and how the roof itself should be oriented. 
+- It will also calculate an estimate for the total cost of installing/using solar panels given how many will be used. 
+- Use solar irradiance and weather data from the National Solar Radiation Database
 
 
 # Outputs 
-- Estimated annual electricity generation in kWh/year
-- Estimated panel count in panels
-- Estimated system size in kW DC
-- Recommended panel tilt in degrees
-- Estimated installation cost in U.S. dollars
-- Estimated lifetime ownership cost in U.S. dollars, with the assumed service life and included costs shown
-- Data source, data period, calculation assumptions, and a notice that results are estimates rather than a quote
-
+- Annual energy creation 
+- Total cost (installation and lifetime cost)
+- Panel Count
+- Annual electricity in kWh/year
+- system size in kW DC 
+- recommended panel tilt
 
 # Validation
-- Test panel-count and system-size calculations with known inputs, including roof area too small for one panel.
-- For a documented set of U.S. locations and system inputs, compare annual generation with NREL PVWatts using matching assumptions and weather periods where available. Target a relative difference of no more than 20 percent; document cases where inputs or weather periods cannot be matched.
-- Verify that unsupported locations and missing or invalid roof and panel inputs produce a clear validation message rather than an estimate.
-- Verify that displayed quantities include their units and cost outputs are labeled in U.S. dollars.
 
 
 # Out of Scope
-- Locations outside the United States
-- Automatic roof detection, roof-layout guarantees, and shading analysis
-- Engineering, permitting, or electrical-system design
-- Exact installer quotes, financing, incentives, tax treatment, and electricity-bill savings
+It is not a Global App. 
 
 
 # Team Workflow
