@@ -11,3 +11,12 @@
 
 **Summary of response:** Reviewed the Solar Map specification for completeness and feasibility without making code changes, and identified design gaps such as vague scope, unspecified calculation assumptions, missing validation, and unclear internationalization and cost requirements.
 **Files changed:** prompt-logs/zkedd.md
+
+## 2026-12-03 14:20
+**Prompt:**
+> Implement all suggested improvements. This program only needs to give estimates, not exact figures.
+> - assume typical dimensions for all solar panels
+> - leave validation empty for now
+
+**Summary of response:** Reworked the Solar Map specification into an estimates-focused US scope with typical panel assumptions, defined inputs and outputs, calculation assumptions, cost estimates, interface states, data requirements, nonfunctional requirements, and an intentionally empty validation section. No application code was changed.
+**Files changed:** spec.md, prompt-logs/zkedd.md
