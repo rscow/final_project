@@ -2,7 +2,7 @@
 
 
 # Purpose 
-The Purpoe is to help people know how they should orient buildings and solar pannels to maximize solar energy
+The Purpose is to help people know  rough estimte of how much energy you can get in a certain area. How much the solar pannels will cost. And what angle they should be oriented to get the most energy out of them.
 
 
 # Users 
